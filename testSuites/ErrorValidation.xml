@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite   name="Suite">
+<groups>
+  <run>
+    <include name="ErrorMesage" />
+  </run>
+</groups>
+
+
+
+  <test thread-count="5" name="EndToEnd">
+    <classes>
+      <class name="Elegance.Test.EndToEnd_Test"/>
+     
+    </classes>
+    
+  </test> <!-- Test -->
+  
+   <test thread-count="5" name="Error_Validations">
+    <classes>
+      <class name="Elegance.Test.ErrorValidations_Test"/>
+    </classes>
+     </test>
+    
+ 
+</suite> <!-- Suite -->
+    
