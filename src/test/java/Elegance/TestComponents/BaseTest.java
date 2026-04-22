@@ -39,7 +39,7 @@ public class BaseTest {
 		if(browserName.equalsIgnoreCase("chrome")) {
 	
 		WebDriverManager.chromedriver().setup();
-         driver = new ChromeDriver();
+        driver = new ChromeDriver();
        
 	}
 		 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

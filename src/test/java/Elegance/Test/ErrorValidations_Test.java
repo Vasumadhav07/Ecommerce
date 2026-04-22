@@ -30,7 +30,7 @@ public class ErrorValidations_Test  extends BaseTest{
          productPage.productsList();
          productPage.selectProductByName(productName);
          String actualProduct =productPage.verifyProduct();
-         Assert.assertEquals(actualProduct.trim()	,productName );  
+         Assert.assertEquals(actualProduct.trim(),productName );  
 
     }
     

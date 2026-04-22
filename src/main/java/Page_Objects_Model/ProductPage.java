@@ -56,7 +56,7 @@ public class ProductPage extends AbstractComponents {
 		waitElementToClickable(cartBtn);
 		cartBtn.click();	
 		CheckOutPage checkOutPage = new CheckOutPage(driver);
-		 return checkOutPage;
+		return checkOutPage;
 	}
 	
 //	public String outOfStock() {

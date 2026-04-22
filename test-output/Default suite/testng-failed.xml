@@ -8,7 +8,7 @@
           <include name="CheckProductAvailable"/>
           <include name="closeBrowser"/>
           <include name="launchURL"/>
-          <include name="submitOrder" invocation-numbers="1"/>
+          <include name="submitOrder" invocation-numbers="0 1"/>
         </methods>
       </class> <!-- Elegance.Test.EndToEnd_Test -->
     </classes>

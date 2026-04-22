@@ -1,6 +1,5 @@
 package Elegance.Test;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -10,7 +9,8 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Elegance.TestComponents.BaseTest;   
+import Elegance.TestComponents.BaseTest;
+import Elegance.TestComponents.Retry;
 import Page_Objects_Model.CheckOutPage;  
 import Page_Objects_Model.ProductPage;
 import Page_Objects_Model.orderPage;
@@ -19,7 +19,7 @@ import Page_Objects_Model.orderPage;
 
 public class EndToEnd_Test  extends BaseTest{
     
-        @Test (dataProvider="getdata",groups= {"Purchase"})
+        @Test (dataProvider="getdata",groups= {"Purchase"},retryAnalyzer =Retry.class  )
         public void submitOrder(HashMap<String , String>input) throws IOException, InterruptedException {
         
         // String productName = "Pink Sequinned Ready to Wear Lehenga Blouse With Dupatta Potli Bag";
@@ -42,7 +42,7 @@ public class EndToEnd_Test  extends BaseTest{
 
     }   
            
-        @Test (dependsOnMethods= {"submitOrder"})
+        @Test (dependsOnMethods= {"submitOrder"} ,  retryAnalyzer =Retry.class)
        
              public void CheckProductAvailable() throws InterruptedException {
         	 String productName = "Printed Ready to Wear Lehenga & Blouse With Dupatta";
@@ -61,13 +61,16 @@ public class EndToEnd_Test  extends BaseTest{
         
         public Object[][] getdata() throws IOException {
         	
-        	//HashMap<String , String> map = new HashMap<String , String>();
-        	
+        	//HashMap<String , String> map = new HashMap<String , String>()
         	
         	List <HashMap<String , String>> data = jsonData(System.getProperty("user.dir")+"\\src\\test\\java\\Elegance\\testdatasets\\loginData.json");
         	return new Object[][] {{data.get(0)} ,{data.get(1)}};
         	
-        }
+        }         
+        
+        
+        
+        
         
      
         

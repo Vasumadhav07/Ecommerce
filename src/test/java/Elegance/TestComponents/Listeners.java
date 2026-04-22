@@ -18,26 +18,27 @@ import org.testng.ITestContext;
 public class Listeners extends BaseTest  implements ITestListener{
 	ExtentReports extent  = ExtentReportsNG. getReport();
 	ExtentTest test;
+	ThreadLocal <ExtentTest > localextent = new ThreadLocal <ExtentTest >  ();
 	
 	
 
 	@Override
 	public void onTestStart(ITestResult result) {
 		test =extent.createTest(result.getMethod().getMethodName()); // this is  the entry of the test (Test entry will create automatically)
-		
+		localextent.set(test); //Unique thread id
 	}
 
 	@Override
 	public void onTestSuccess(ITestResult result) {
 		// TODO Auto-generated method stub
-		test.log(Status.PASS, "Test Passed");
+		localextent.get().log(Status.PASS, "Test Passed");
 		
 	}
 
 	@Override
 	public void onTestFailure(ITestResult result) {
 		//Screenshot
-		test.fail(result.getThrowable()); // it will show the test where it is failed 
+		localextent.get().fail(result.getThrowable()); // it will show the test where it is failed 
 		try {
 			driver =(WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
 		} catch (Exception e1) {
@@ -53,7 +54,7 @@ public class Listeners extends BaseTest  implements ITestListener{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		test.addScreenCaptureFromPath(filePath,result.getMethod().getMethodName() );
+		localextent.get().addScreenCaptureFromPath(filePath,result.getMethod().getMethodName() );
 	
 		
 		
@@ -73,10 +74,11 @@ public class Listeners extends BaseTest  implements ITestListener{
 	@Override
 	public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
 		// TODO Auto-generated method stub
+		localextent.get().skip("Test Skipped: " + result.getMethod().getMethodName());
 		
 	}
 
-	@Override
+	@Override       
 	public void onTestFailedWithTimeout(ITestResult result) {
 		// TODO Auto-generated method stub
 		
